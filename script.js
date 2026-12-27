@@ -54,7 +54,7 @@ const SAP_EXPERIENCE_DATA = [
     company: "PT. KIMIA FARMA APOTEK",
     period: "Feb 2017 - Sep 2017",
     role: "FI data migration",
-    projectType: "SAP Implementation",
+    projectType: "SAP Implementation s4hana",
     img: "img/kfa.png",
     tags: ["impl", "abap", "s4hana"],
     tasks: [
@@ -67,7 +67,7 @@ const SAP_EXPERIENCE_DATA = [
     company: "PT. PELABUHAN INDONESIA 1",
     period: "May 2018 - Dec 2018",
     role: "PI consultant and ABAPer",
-    projectType: "",
+    projectType: "Implementation interface 3rd system",
     img: "img/pelindo1.png",
     tags: ["abap", "pi", "impl"],
     tasks: [
@@ -96,7 +96,7 @@ const SAP_EXPERIENCE_DATA = [
     company: "PT. INDOSAT",
     period: "Feb 2019 - Jun 2019",
     role: "ABAPer",
-    projectType: "",
+    projectType: "Implementation interface 3rd system",
     img: "img/isat.png",
     tags: ["abap", "impl"],
     tasks: [
@@ -136,7 +136,7 @@ const SAP_EXPERIENCE_DATA = [
     company: "PT. TIMAH",
     period: "Jun 2020 - Mar 2021",
     role: "ABAPer and PI consultant",
-    projectType: "",
+    projectType: "Implementation interface 3rd system",
     img: "img/timah.png",
     tags: ["abap", "pi", "impl"],
     tasks: [
@@ -150,7 +150,7 @@ const SAP_EXPERIENCE_DATA = [
     company: "PT. BANK MANDIRI",
     period: "Dec 2020 - Feb 2021",
     role: "PI consultant",
-    projectType: "",
+    projectType: "Implementation interface 3rd system",
     img: "img/mandiri.png",
     tags: ["pi", "impl"],
     tasks: [
@@ -233,7 +233,7 @@ const SAP_EXPERIENCE_DATA = [
     company: "PT. BAKRIE SUMATRA PLANTATIONS",
     period: "Nov 2021",
     role: "ABAPer",
-    projectType: "",
+    projectType: "SAP CH Implementation",
     img: "img/bsp.png",
     tags: ["abap", "impl"],
     tasks: [
@@ -485,6 +485,49 @@ const SAP_EXPERIENCE_DATA = [
 ];
 
 const PROJECTS_DATA = [
+  {
+    id: "siposrestoranai",
+    title: "SISTEM INFORMASI POINT OF SALES RESTAURANT TER INTEGRASI DAPUR",
+    thumb: "img/siposrestoranai/siposrestoranai1.png",
+    liveUrl: "https://sipos-restoran-ai.vercel.app/",
+    technologies: [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "AI Powered"
+    ],
+    slides: [
+      "img/siposrestoranai/siposrestoranai1.png",
+      "img/siposrestoranai/siposrestoranai2.png",
+      "img/siposrestoranai/siposrestoranai3.png",
+      "img/siposrestoranai/siposrestoranai4.png",
+      "img/siposrestoranai/siposrestoranai5.png",
+      "img/siposrestoranai/siposrestoranai6.png",
+      "img/siposrestoranai/siposrestoranai7.png",
+      "img/siposrestoranai/siposrestoranai8.png"
+    ]
+  },
+  {
+    id: "antrian",
+    title: "SISTEM INFORMASI ANTRIAN PUBLIC",
+    thumb: "img/antrian/antrian4.png",
+    liveUrl: "https://antrean-pro.vercel.app/",
+    technologies: [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "AI Powered"
+    ],
+    slides: [
+      "img/antrian/antrian1.png",
+      "img/antrian/antrian2.png",
+      "img/antrian/antrian3.png",
+      "img/antrian/antrian4.png",
+      "img/antrian/antrian5.png",
+      "img/antrian/antrian6.png",
+      "img/antrian/antrian7.png"
+    ]
+  },
   {
     id: "sipos",
     title: "SISTEM INFORMASI POINT OF SALES RESTAURANT",
@@ -794,17 +837,22 @@ function renderSapExperience() {
 }
 
 /* Render Projects Cards */
+const INITIAL_VISIBLE_PROJECTS = 6;
+
 function renderProjects() {
   const grid = document.getElementById("projectsGrid");
+  const loadMoreWrap = document.getElementById("projectsLoadMoreWrap");
+  const loadMoreBtn = document.getElementById("projectsLoadMoreBtn");
   if (!grid) return;
 
   grid.innerHTML = PROJECTS_DATA.map((proj, index) => {
     const techListHtml = proj.technologies
       .map((t) => `<li>• ${escapeHtml(t)}</li>`)
       .join("");
+    const hiddenClass = index >= INITIAL_VISIBLE_PROJECTS ? "is-hidden" : "";
 
     return `
-      <article class="glass-card project-card reveal" id="card-${proj.id}">
+      <article class="glass-card project-card reveal ${hiddenClass}" id="card-${proj.id}">
         <div class="project-thumb-wrap" data-open-project="${index}" role="button" tabindex="0" aria-label="Buka galeri ${escapeHtml(proj.title)}">
           <img src="${safeImgPath(proj.thumb)}" alt="${escapeHtml(proj.title)}" loading="lazy" />
           <div class="project-thumb-overlay">
@@ -824,17 +872,60 @@ function renderProjects() {
           <ul class="project-tech-list">
             ${techListHtml}
           </ul>
-          <button type="button" class="project-cta" data-open-project="${index}">
-            <span>Check this out</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
+          ${
+            proj.liveUrl
+              ? `
+          <div class="project-actions has-dual">
+            <button type="button" class="project-cta" data-open-project="${index}">
+              <span>View Screenshoot</span>
+            </button>
+            <a href="${escapeHtml(proj.liveUrl)}" target="_blank" rel="noopener noreferrer" class="project-cta project-cta-secondary">
+              <span>Check this out</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>`
+              : `
+          <div class="project-actions">
+            <button type="button" class="project-cta" data-open-project="${index}">
+              <span>View Screenshoot</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>`
+          }
         </div>
       </article>
     `;
   }).join("");
+
+  if (loadMoreWrap) {
+    if (PROJECTS_DATA.length <= INITIAL_VISIBLE_PROJECTS) {
+      loadMoreWrap.classList.add("is-hidden");
+    } else if (loadMoreBtn) {
+      loadMoreBtn.addEventListener("click", () => {
+        const hiddenCards = grid.querySelectorAll(".project-card.is-hidden");
+        hiddenCards.forEach((card, idx) => {
+          card.style.setProperty("--enter-delay", `${(idx % 3) * 110}ms`);
+          card.classList.remove("is-hidden");
+          card.classList.add("revealed", "load-more-enter");
+          card.addEventListener(
+            "animationend",
+            () => {
+              card.classList.remove("load-more-enter");
+            },
+            { once: true }
+          );
+        });
+        loadMoreWrap.classList.add("is-hidden");
+      });
+    }
+  }
 }
 
 /* SAP Filtering & Search */

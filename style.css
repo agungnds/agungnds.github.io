@@ -1014,6 +1014,25 @@ button {
   flex-direction: column;
 }
 
+.project-card.is-hidden {
+  display: none !important;
+}
+
+.project-card.load-more-enter {
+  animation: projectFadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) var(--enter-delay, 0ms) both;
+}
+
+@keyframes projectFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .project-thumb-wrap {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -1106,8 +1125,18 @@ button {
   font-weight: 600;
 }
 
-.project-cta {
+.project-actions {
   margin-top: auto;
+  width: 100%;
+}
+
+.project-actions.has-dual {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.project-cta {
   width: 100%;
   padding: 11px 18px;
   border-radius: var(--radius-md);
@@ -1121,6 +1150,60 @@ button {
   gap: 8px;
   box-shadow: 0 6px 18px var(--accent-glow);
   transition: all var(--transition);
+}
+
+.project-actions.has-dual .project-cta {
+  padding: 11px 10px;
+  font-size: 0.81rem;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.project-cta-secondary {
+  background: var(--surface-solid);
+  color: var(--accent);
+  border: 1.5px solid var(--border-hover);
+  box-shadow: none;
+}
+
+.project-cta-secondary:hover {
+  background: var(--gradient-brand);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 18px var(--accent-glow);
+}
+
+.projects-load-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 42px;
+}
+
+.projects-load-more-wrap.is-hidden {
+  display: none !important;
+}
+
+.projects-load-more-btn {
+  min-width: 280px;
+  padding: 16px 44px;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-brand);
+  color: #ffffff;
+  font-size: 1.06rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 10px 28px var(--accent-glow);
+  transition: all var(--transition);
+}
+
+.projects-load-more-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  filter: brightness(1.06);
 }
 
 .project-cta:hover {
