@@ -529,6 +529,29 @@ const PROJECTS_DATA = [
     ]
   },
   {
+    id: "futsal",
+    title: "SISTEM PEMESANAN JADWAL LAPANGAN",
+    thumb: "img/futsal/futsal1.png",
+    liveUrl: "https://futsal-rental-web.vercel.app/",
+    technologies: [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "AI Powered"
+    ],
+    slides: [
+      "img/futsal/futsal1.png",
+      "img/futsal/futsal2.png",
+      "img/futsal/futsal3.png",
+      "img/futsal/futsal4.png",
+      "img/futsal/futsal5.png",
+      "img/futsal/futsal6.png",
+      "img/futsal/futsal7.png",
+      "img/futsal/futsal8.png",
+      "img/futsal/futsal9.png"
+    ]
+  },
+  {
     id: "sipos",
     title: "SISTEM INFORMASI POINT OF SALES RESTAURANT",
     thumb: "img/sipos/Screenshot (363).png",
